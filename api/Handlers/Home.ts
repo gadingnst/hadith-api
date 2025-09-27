@@ -1,5 +1,5 @@
-import { Request, Response } from 'express'
-import Handler from './BaseHandler'
+import { Request, Response } from 'express';
+import Handler from './BaseHandler';
 
 class HomeHandler extends Handler {
 
@@ -16,20 +16,20 @@ class HomeHandler extends Handler {
           hadith: {
             pattern: 'https://api.hadith.gading.dev/books/{name}?range={number}-{number}',
             example: 'https://api.hadith.gading.dev/books/muslim?range=1-150',
-            description: 'Returns hadiths by range of number. (Note: For performance reasons, max accepted range: 300)'
+            description: 'Returns hadiths within a specified range of numbers. (Note: For performance reasons, max accepted range: 300)'
           },
-          spesific: {
+          specific: {
             pattern: 'https://api.hadith.gading.dev/books/{name}/{number}',
             example: 'https://api.hadith.gading.dev/books/bukhari/52',
-            description: 'Returns spesific hadith.'
+            description: 'Returns specific hadith.'
           }
         }
-      })
+      });
     } catch (err) {
-      this.handleHttpError(req, res, err as Error)
+      this.handleHttpError(req, res, err as Error);
     }
   }
 
 }
 
-export default new HomeHandler()
+export default new HomeHandler();
