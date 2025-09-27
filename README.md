@@ -1,6 +1,6 @@
 # Hadith - API
 
-> Simple Islamic Hadith API with Indonesia Translation.
+> Simple Islamic Hadith API with Indonesian Translation.
 
 ### Deploy
 Already deployed in [https://api.hadith.gading.dev] or you can deploy your own at:
@@ -31,8 +31,8 @@ Already deployed in [https://api.hadith.gading.dev] or you can deploy your own a
 
 ### Endpoint usage
 - [x] `/books` = Returns the list of available Hadith Books.
-- [x] `/books/{name}?range={number}-{number}` = Returns hadiths by range of number. **Example: [/books/bukhari?range=300-500](https://api.hadith.gading.dev/books/bukhari?range=300-500)**. *(Note: For performance reasons, max accepted range: 300)*
-- [x] `/books/{name}/{number}` = Returns spesific hadith. **Example: [/books/muslim/5](https://api.hadith.gading.dev/books/muslim/5)**
+- [x] `/books/{name}?range={number}-{number}` = Returns hadiths within the specified range of numbers. **Example: [/books/bukhari?range=300-500](https://api.hadith.gading.dev/books/bukhari?range=300-500)**. *(Note: For performance reasons, max accepted range: 300)*
+- [x] `/books/{name}/{number}` = Returns specific hadith. **Example: [/books/muslim/5](https://api.hadith.gading.dev/books/muslim/5)**
 
 ### Example Response
 > Fetching on [HR. Muslim No. 5](https://api.hadith.gading.dev/books/muslim/5)
@@ -44,9 +44,9 @@ Already deployed in [https://api.hadith.gading.dev] or you can deploy your own a
 - [Uthmani](https://groups.google.com/forum/#!topic/colteachers/Y6iKganK0tQ)
 
 ### Available Commands
-- `yarn start` = run server.
-- `yarn dev` = run develop server.
-- `yarn crawl` = collect new data from the data source, then unifying it in one JSON file.
+- `yarn start` = Run server.
+- `yarn dev` = Run develop server.
+- `yarn crawl` = Collects new data from the data source and unifies it into a single JSON file.
 
 ### LICENSE
 MIT

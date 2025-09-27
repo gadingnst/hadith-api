@@ -25,7 +25,7 @@ class HadithHandler extends Handler {
 
       if (Number.isNaN(parsedNumber)) this.setHttpError({
         code: 400,
-        message: 'Hadith number must be number.'
+        message: 'Hadith number must be a number.'
       })
 
       const hadith = Hadith.getByName(name)
@@ -70,7 +70,7 @@ class HadithHandler extends Handler {
       if (from && to) {
         if (from < 1) this.setHttpError({
           code: 400,
-          message: `Start range shouldn\'t below 1`
+          message: `Start range shouldn\'t be below 1`
         })
 
         const requestedRange = (to - from) + 1

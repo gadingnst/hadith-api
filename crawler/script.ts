@@ -12,7 +12,7 @@ const _ = (async () => {
 
 type Data = {
   number: number
-  arab: string
+  arabic: string
   id: string
 }
 
@@ -58,7 +58,7 @@ async function getHadits(browser: IBrowser, haditsName: string, num: number): Pr
           const id = <string>panelBody?.querySelectorAll('p')[1].textContent
           const number = parseInt(haditsNumber.replace(/[A-Za-z]/gi, '').trim(), 10)
           const arab = unescape(escape(plainArab).replace(/%0A/gi, ''))
-          acc.push({ number, arab, id })
+          acc.push({ number, arabic: arab, id })
         }
         return acc
       })
@@ -69,21 +69,3 @@ async function getHadits(browser: IBrowser, haditsName: string, num: number): Pr
   page.close()
   return hadits
 }
-
-// async function getHaditsList() {
-//   const browser = await Browser()
-//   const page = await browser.newPage()
-//   await page.goto(BASEURL + '/hadits', { waitUntil: 'load' })
-//   const listHadits = await page.evaluate(() => {
-//     const target: any = document.querySelector('.container-fluid > .col-md-6 > .row')
-//     const data = [...target.children].map((elem: HTMLElement) => {
-//       const name = elem.querySelector('h3 > a')?.textContent
-//       const amount = <string>elem.querySelector('div.text-muted')?.textContent?.split(/\s+/)[0]
-//       const numberOfHadits = parseInt(amount, 10)
-//       return { name, numberOfHadits }
-//     })
-//     return data
-//   })
-//   browser.close()
-//   return listHadits
-// }
