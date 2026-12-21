@@ -43,11 +43,13 @@ class HadithModel {
     if (!hadits) throw new Error(`Not Available`)
     if (from > to) {
       for (from; from >= to; from--) {
-        data.push(hadits[from - 1])
+        const item = hadits[from - 1]
+        if (item) data.push(item)
       }
     } else {
       for (from; from <= to; from++) {
-        data.push(hadits[from - 1])
+        const item = hadits[from - 1]
+        if (item) data.push(item)
       }
     }
     return data
@@ -58,7 +60,7 @@ class HadithModel {
   }
 
   public beautyName(haditsName: string): string {
-    const words = haditsName.split('-')
+    const words = haditsName.split('-').filter(Boolean)
     return words.reduce((acc, word) =>
       acc + ` ${word[0].toUpperCase() + word.substr(1).toLowerCase()}`, '').trim()
   }
